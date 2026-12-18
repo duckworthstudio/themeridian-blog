@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+sanity/node_modules/
+sanity/dist/
+sanity/.sanity/
+sanity/batch.json
+.DS_Store
