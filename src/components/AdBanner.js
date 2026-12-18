@@ -26,7 +26,7 @@ export default function AdBanner({ position = 'top' }) {
       : position === 'middle'
         ? process.env.NEXT_PUBLIC_ADSTERRA_MIDDLE_KEY || process.env.NEXT_PUBLIC_ADSTERRA_TOP_KEY
         : process.env.NEXT_PUBLIC_ADSTERRA_TOP_KEY;
-  const adsterraHost = process.env.NEXT_PUBLIC_ADSTERRA_HOST || 'https://highperformanceformat.com';
+  const adsterraBase = process.env.NEXT_PUBLIC_ADSTERRA_BASE || 'https://bicea.org/22';
 
   // Adsterra Native Banner (middle slot)
   const nativeId = process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_ID;
@@ -89,7 +89,7 @@ export default function AdBanner({ position = 'top' }) {
       doc.write(
         `<!doctype html><html><body style="margin:0;padding:0;display:flex;justify-content:center;background:transparent;">` +
         `<script type="text/javascript">atOptions={'key':'${adsterraKey}','format':'iframe','height':${height},'width':${width},'params':{}};<\/script>` +
-        `<script type="text/javascript" src="https://${adsterraHost}/${adsterraKey}/invoke.js"><\/script>` +
+        `<script type="text/javascript" data-cfasync="false" src="${adsterraBase}/${adsterraKey}"><\/script>` +
         `</body></html>`
       );
       doc.close();
