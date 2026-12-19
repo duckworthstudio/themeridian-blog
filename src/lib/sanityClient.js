@@ -460,6 +460,7 @@ export async function getPostBySlug(slug) {
       ${CARD_FIELDS},
       videoCaption,
       keyPoints,
+      faqs[]{ question, answer },
       tags[]{ label, kind },
       ${IMAGE('closingImage')},
       body[]{

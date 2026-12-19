@@ -7,6 +7,7 @@ import Link from 'next/link';
 import AdBanner from '@/components/AdBanner';
 import ArticleTags from '@/components/ArticleTags';
 import BackLink from '@/components/BackLink';
+import ArticleFaqSection from '@/components/ArticleFaqSection';
 import CommentSection from '@/components/CommentSection';
 import EngagementBar from '@/components/EngagementBar';
 import PostInteractions from '@/components/PostInteractions';

@@ -151,6 +151,24 @@ export default defineType({
 
     // ---------- STORY ----------
     defineField({
+      name: 'faqs',
+      title: 'People Also Ask (Google FAQ Rich Snippets)',
+      type: 'array',
+      description: 'Add 3–5 common questions readers search on Google about this topic. Appears below the article and in Google Search dropdowns.',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            defineField({ name: 'question', title: 'Question', type: 'string', validation: (Rule) => Rule.required() }),
+            defineField({ name: 'answer', title: 'Clear Direct Answer', type: 'text', rows: 3, validation: (Rule) => Rule.required() }),
+          ],
+          preview: {
+            select: { title: 'question', subtitle: 'answer' },
+          },
+        },
+      ],
+    }),
+    defineField({
       name: 'keyPoints',
       title: 'Key points (optional)',
       type: 'array',
