@@ -72,7 +72,7 @@ export function writeCache(key, value) {
 export function subscribeToSanityChanges(groqFilter, onUpdate) {
   if (typeof window === 'undefined' || !/^[a-z0-9-]+$/.test(PROJECT_ID)) return () => {};
 
-  const listenUrl = `https://${PROJECT_ID}.apicdn.sanity.io/v2025-01-01/data/listen/${DATASET}?query=${encodeURIComponent(groqFilter)}&includeResult=false`;
+  const listenUrl = `https://${PROJECT_ID}.api.sanity.io/v2025-01-01/data/listen/${DATASET}?query=${encodeURIComponent(groqFilter)}&includeResult=false`;
   let es;
   try {
     es = new EventSource(listenUrl);

@@ -32,7 +32,8 @@ export async function onRequestPost(context) {
     });
   }
 
-  const action = String(body.action || '');
+  const rawAction = String(body.action || body.type || '');
+  const action = rawAction === 'visitor' ? 'visit' : rawAction === 'reaction' ? 'react' : rawAction;
   const now = new Date().toISOString();
   const mutations = [];
 
