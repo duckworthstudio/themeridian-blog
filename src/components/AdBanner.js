@@ -19,24 +19,20 @@ export default function AdBanner({ position = 'top' }) {
         ? ads.slotMiddle || ads.slotTop
         : ads.slotTop;
 
-  // Adsterra keys from environment variables
   const adsterraKey =
     position === 'bottom'
-      ? process.env.NEXT_PUBLIC_ADSTERRA_BOTTOM_KEY
+      ? process.env.NEXT_PUBLIC_ADSTERRA_BOTTOM_KEY || process.env.NEXT_PUBLIC_ADSTERRA_TOP_KEY
       : position === 'middle'
         ? process.env.NEXT_PUBLIC_ADSTERRA_MIDDLE_KEY || process.env.NEXT_PUBLIC_ADSTERRA_TOP_KEY
         : process.env.NEXT_PUBLIC_ADSTERRA_TOP_KEY;
-  const adsterraBase = process.env.NEXT_PUBLIC_ADSTERRA_BASE || 'https://bicea.org/22';
+  const adsterraBase = (process.env.NEXT_PUBLIC_ADSTERRA_BASE || 'https://bicea.org').replace(/\/$/, '');
 
-  // Adsterra Native Banner (middle slot)
   const nativeId = process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_ID;
   const nativeSrc = process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_SRC;
 
-  // Monetag Global Tag (MultiTag / In-Page Push)
   const monetagZone = process.env.NEXT_PUBLIC_MONETAG_ZONE;
   const monetagSrc = process.env.NEXT_PUBLIC_MONETAG_SRC;
 
-  // 1. Load Monetag global script once if configured
   useEffect(() => {
     if (!monetagZone && !monetagSrc) return;
     if (document.getElementById(MONETAG_SCRIPT_ID)) return;
@@ -45,11 +41,10 @@ export default function AdBanner({ position = 'top' }) {
     s.async = true;
     s.setAttribute('data-cfasync', 'false');
     if (monetagZone) s.setAttribute('data-zone', monetagZone);
-    s.src = monetagSrc || `https://alwingulla.com`;
+    s.src = monetagSrc || 'https://alwingulla.com';
     document.body.appendChild(s);
   }, [monetagZone, monetagSrc]);
 
-  // 2. Load Adsterra Native Banner in middle slot if configured
   useEffect(() => {
     if (position !== 'middle' || !nativeId || !nativeSrc) return;
     const loaderId = `adsterra-native-${nativeId}`;
@@ -62,7 +57,6 @@ export default function AdBanner({ position = 'top' }) {
     document.body.appendChild(s);
   }, [position, nativeId, nativeSrc]);
 
-  // 3. Load Adsterra Display Banner (728x90 desktop / 320x50 mobile) if configured
   useEffect(() => {
     if (!adsterraKey || !adsterraRef.current) return;
     const box = adsterraRef.current;
@@ -88,15 +82,14 @@ export default function AdBanner({ position = 'top' }) {
       doc.open();
       doc.write(
         `<!doctype html><html><body style="margin:0;padding:0;display:flex;justify-content:center;background:transparent;">` +
-        `<script type="text/javascript">atOptions={'key':'${adsterraKey}','format':'iframe','height':${height},'width':${width},'params':{}};<\/script>` +
-        `<script type="text/javascript" data-cfasync="false" src="${adsterraBase}/${adsterraKey}"><\/script>` +
-        `</body></html>`
+          `<script type="text/javascript">atOptions={'key':'${adsterraKey}','format':'iframe','height':${height},'width':${width},'params':{}};<\/script>` +
+          `<script type="text/javascript" data-cfasync="false" src="${adsterraBase}/${adsterraKey}"><\/script>` +
+          `</body></html>`
       );
       doc.close();
     }
-  }, [adsterraKey, adsterraHost]);
+  }, [adsterraKey, adsterraBase]);
 
-  // 4. Load Google AdSense if configured
   useEffect(() => {
     if (!client || !slot) return;
     if (!document.getElementById(ADSENSE_SCRIPT_ID)) {
@@ -104,7 +97,7 @@ export default function AdBanner({ position = 'top' }) {
       script.id = ADSENSE_SCRIPT_ID;
       script.async = true;
       script.crossOrigin = 'anonymous';
-      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}`;
+      script.src = `https://googlesyndication.com{encodeURIComponent(client)}`;
       document.head.appendChild(script);
     }
     const ins = insRef.current;
